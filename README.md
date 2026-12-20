@@ -1,12 +1,12 @@
-
 <div align="center">
 
 # 古法编程 Skill (old-code)
 
-> 古法编程”并非复古怀旧或拒绝进步，并非玩梗而是严肃的，是一种在 AI 泛滥时代，为了确保系统极高可靠性、性能极致优化以及开发者认知不退化而存在的深度开发模式。
+> 古法编程"并非复古怀旧或拒绝进步，并非玩梗而是严肃的，是一种在 AI 泛滥时代，为了确保系统极高可靠性、性能极致优化以及开发者认知不退化而存在的深度开发模式。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-blueviolet)](https://claude.ai/code)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-Skill-blue)](https://github.com/deepseek-ai/deepseek-harness)
 [![old-code](https://img.shields.io/badge/Made%20with-古法编程.skill-orange)](https://github.com/zjw-swun/old-code)
 
 ---
@@ -27,7 +27,11 @@ old-code/
 │   │   └── old-code/
 │   │       └── SKILL.md             # 核心技能定义文件
 │   └── settings.local.json          # 权限配置文件
-└── README.md                        # 本文件      
+├── .dsh/
+│   └── skills/
+│       └── old-code/
+│           └── SKILL.md             # DeepSeek Harness 适配
+└── README.md                        # 本文件
 ```
 
 ## 🚀 使用方法
@@ -35,31 +39,35 @@ old-code/
 ### 基本调用方式
 
 #### 1. 原理反问模式（默认）
+
 ```bash
 /old-code
 # 或
 /old-code -p
 ```
+
 - 这是默认模式，代码生成后会进行原理反问
 - 要求开发者能够解释每行代码的原理和底层实现细节
 - 适合需要深入理解代码的场景
 
 #### 2. 代码临摹模式
+
 ```bash
 /old-code -c
 ```
+
 - 逐行展示代码，每行都带有详细注释
 - 接受用户模仿输入并校验正确性
 - 每完成一行代码（不计注释），才允许查看下一行
 - 专注于理解和模仿输入
 
-例如 
+例如
 
-``/old-cod 生成java版本快排算法``
+`/old-code 生成java版本快排算法`
 
-``/old-cod -c 生成java版本快排算法``
+`/old-code -c 生成java版本快排算法`
 
-``/old-cod -p 生成java版本快排算法``
+`/old-code -p 生成java版本快排算法`
 
 ## 🎯 核心特性
 
@@ -124,12 +132,23 @@ old-code/
 ## 🏆 现实价值
 
 1. **破除"黑盒幻觉"**：AI经常生成看似完美但含有隐蔽漏洞的代码。古法能力是识别并修正"AI幻觉"的终极防线。
-
 2. **应对极端场景**：在涉及内存管理、高并发锁机制、嵌入式驱动等AI语料稀少的领域，只有具备古法功底的开发者能解决问题。
-
 3. **维持技术直觉**：过度依赖AI会导致开发者"脑力萎缩"。古法编程能训练对代码坏味道的嗅觉，保持解决复杂问题的底层能力。
 
 ---
 
-**总结**：古法编程是开发者的"肌肉记忆"。AI可以是你的外骨骼机甲，但古法编程能力决定了你脱掉机甲后，是否依然是一名强大的战士。
+## 🤖 DeepSeek Harness 适配
 
+`.dsh/skills/old-code/SKILL.md` 是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）原生 skill 文件，让古法编程模式可在 dsh 中使用。
+
+**安装**：把本仓库作为项目根目录，或将 `.dsh/skills/old-code/` 复制到你项目的 `.dsh/skills/` 下。dsh 从 `<项目根>/.dsh/skills` 发现 skill（rank 100，最高优先级）。
+
+**调用**：在 dsh 中输入 `/old-code`，然后通过自然语言选择模式：
+- 默认：原理反问模式
+- 说"进入临摹模式"：切换到代码临摹模式
+
+> 旧版 `.claude/` 文件仍保留，供 Claude Code 用户使用。两种适配互不冲突。
+
+---
+
+**总结**：古法编程是开发者的"肌肉记忆"。AI可以是你的外骨骼机甲，但古法编程能力决定了你脱掉机甲后，是否依然是一名强大的战士。
